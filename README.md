@@ -2,6 +2,8 @@
 
 A responsive personal portfolio webpage built using **HTML, CSS, and JavaScript** with OpenAI Codex.
 
+🌐 **[View Live Website](https://nidhi-profile.vercel.app/)**
+
 ## Features
 - Responsive layout for desktop and mobile.
 - Light and dark themes with preference persistence.
