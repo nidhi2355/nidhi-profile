@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nidhi Goyal — aspiring software engineer exploring generative AI and backend development.">
+  <title>Nidhi Goyal — Engineering Portfolio</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('ng-theme');
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (_) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F3F0E8;
+      --ink: #292D2B;
+      --forest: #183C35;
+      --accent: #C66B45;
+      --accent-text: #994725;
+      --muted: #515D56;
+      --rule: #C7CBC0;
+      --surface: #E9E9DF;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #18221F;
+      --ink: #ECE9DF;
+      --forest: #D2DFD1;
+      --accent: #D98460;
+      --accent-text: #E69A77;
+      --muted: #B2BEB4;
+      --rule: #40524A;
+      --surface: #22352E;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    button, a { font: inherit; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+    .shell { width: min(1240px, calc(100% - 112px)); margin: 0 auto; }
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--forest); }
+    .monogram { width: 42px; height: 42px; border: 1px solid var(--forest); display: grid; place-items: center; font: bold 22px/1 var(--serif); letter-spacing: -.1em; padding-right: 3px; }
+    .micro { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .nav-actions { display: flex; align-items: center; gap: 27px; }
+    .nav-link { font-size: 13px; text-decoration: none; color: var(--muted); }
+    .nav-link:hover, .text-link:hover { color: var(--accent-text); }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 9px; background: transparent; border: 1px solid var(--rule); color: var(--forest); padding: 8px 12px; border-radius: 2px; font: 11px var(--mono); }
+    .theme-icon { width: 15px; height: 15px; border: 1px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, var(--forest) 50%, transparent 50%); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 270px; column-gap: 50px; padding: 74px 0 53px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+    .eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--accent); }
+    h1 { font: normal clamp(54px, 7.1vw, 108px)/.99 var(--serif); letter-spacing: -.065em; color: var(--forest); margin: 26px 0 0; }
+    h1 em { font-weight: normal; color: var(--accent-text); }
+    .diagram { align-self: center; margin: 12px 0 0; color: var(--muted); }
+    .drawing { position: relative; height: 192px; overflow: hidden; background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 18px 18px; border: 1px solid var(--rule); }
+    .plane { position: absolute; width: 105px; height: 105px; border: 1px solid var(--forest); transform: rotate(-30deg) skewY(20deg); background: var(--paper); }
+    .plane.one { top: 52px; left: 43px; }
+    .plane.two { top: 40px; left: 70px; background: var(--surface); }
+    .plane.three { top: 28px; left: 97px; background: var(--paper); }
+    .plane.three::after { content: ''; position: absolute; inset: 13px; border: 1px solid var(--accent); }
+    .diagram figcaption { display: flex; justify-content: space-between; margin-top: 9px; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .profile { display: grid; grid-template-columns: 1fr 1.35fr; gap: 45px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 27px 0 30px; }
+    .name { font: normal 32px/1.15 var(--serif); color: var(--forest); margin: 0 0 5px; letter-spacing: -.035em; }
+    .role { margin: 0; font-size: 15px; }
+    .location { margin: 8px 0 0; color: var(--muted); }
+    .intro { margin: 0 0 17px; max-width: 620px; font-size: 17px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .skills li, .stack span { border: 1px solid var(--rule); padding: 4px 10px; font: 12px/1.5 var(--mono); color: var(--forest); }
+    .work { padding: 57px 0 0; }
+    .section-heading { display: flex; align-items: baseline; gap: 17px; margin-bottom: 22px; }
+    .index { color: var(--accent-text); font: 12px var(--mono); letter-spacing: .08em; }
+    h2 { font: normal clamp(32px, 4vw, 51px)/1.1 var(--serif); color: var(--forest); margin: 0; letter-spacing: -.045em; }
+    .project { display: grid; grid-template-columns: 66px minmax(0, 1fr) minmax(190px, .6fr); gap: 20px; padding: 25px 0; border-top: 1px solid var(--rule); align-items: start; }
+    .project:last-child { border-bottom: 1px solid var(--rule); }
+    .project-number { font: 12px var(--mono); color: var(--muted); padding-top: 7px; }
+    h3 { margin: 0 0 6px; font: normal 30px/1.15 var(--serif); color: var(--forest); letter-spacing: -.035em; }
+    .project p { margin: 0; color: var(--muted); font-size: 15px; }
+    .project-link { display: inline-block; margin-top: 8px; color: var(--forest); font-size: 14px; }
+    .project-link:hover { color: var(--accent-text); }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+    .stack span { font-size: 11px; padding: 3px 7px; }
+    .contact { padding: 48px 0 42px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact .section-heading { margin: 0; }
+    .contact-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .text-link { font-size: 14px; }
+    .copy { border: 1px solid var(--forest); background: var(--forest); color: var(--paper); padding: 10px 16px; font-size: 14px; border-radius: 2px; }
+    .copy:hover { background: var(--surface); color: var(--forest); }
+    .feedback { color: var(--muted); font-size: 13px; min-height: 20px; margin: 0; }
+    footer { border-top: 1px solid var(--rule); padding: 16px 0 24px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+    @media (max-width: 850px) {
+      .shell { width: calc(100% - 64px); }
+      .hero { grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; padding-top: 55px; }
+      .drawing { height: 150px; }
+      .plane { width: 76px; height: 76px; }
+      .plane.one { top: 44px; left: 23px; }
+      .plane.two { top: 34px; left: 42px; }
+      .plane.three { top: 24px; left: 61px; }
+      .project { grid-template-columns: 42px minmax(0, 1fr) minmax(145px, .65fr); gap: 14px; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 36px); }
+      .nav { min-height: 66px; gap: 10px; }
+      .brand .micro, .nav-link { display: none; }
+      .hero { display: block; padding: 43px 0 34px; }
+      h1 { font-size: clamp(49px, 11vw, 70px); margin-top: 19px; }
+      .diagram { display: none; }
+      .profile { grid-template-columns: 1fr; gap: 20px; padding: 22px 0; }
+      .intro { font-size: 16px; }
+      .work { padding-top: 36px; }
+      .project { grid-template-columns: 28px 1fr; gap: 9px; padding: 19px 0; }
+      .stack { grid-column: 2; padding-top: 4px; }
+      .contact { display: block; padding: 33px 0 24px; }
+      .contact-links { margin-top: 18px; gap: 15px; }
+      footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead" id="top">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Nidhi Goyal, home">
+        <span class="monogram" aria-hidden="true">NG</span>
+        <span class="micro">Engineering portfolio</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#work">Selected work</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+          <span class="theme-icon" aria-hidden="true"></span><span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main class="shell">
+    <section aria-labelledby="headline">
+      <div class="hero">
+        <div>
+          <div class="eyebrow micro">Personal portfolio / 01</div>
+          <h1 id="headline">Building ideas<br>into <em>intelligent</em><br>systems.</h1>
+        </div>
+        <figure class="diagram" aria-hidden="true">
+          <div class="drawing">
+            <span class="plane one"></span><span class="plane two"></span><span class="plane three"></span>
+          </div>
+          <figcaption><span>Fig. 01</span><span>System layers</span></figcaption>
+        </figure>
+      </div>
+      <div class="profile">
+        <div>
+          <p class="name">Nidhi Goyal</p>
+          <p class="role">Aspiring Software Engineer</p>
+          <p class="location micro">Jaipur, India</p>
+        </div>
+        <div>
+          <p class="intro">I focus on generative AI and backend development, building APIs and intelligent systems with Python.</p>
+          <ul class="skills" aria-label="Technical skills">
+            <li>Python</li><li>FastAPI</li><li>Agentic AI</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="section-heading"><span class="index">01 /</span><h2 id="work-heading">Selected Work</h2></div>
+      <article class="project">
+        <span class="project-number">01</span>
+        <div><h3>CodePilot</h3><p>Agentic AI software engineering platform built with FastAPI, PostgreSQL, LangGraph and Qdrant.</p>
+          <a class="project-link" href="https://codepilot-web-beta.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Live Project — CodePilot (opens in a new tab)">View Live Project ↗</a>
+        </div>
+        <div class="stack" aria-label="Technologies"><span>FastAPI</span><span>PostgreSQL</span><span>LangGraph</span><span>Qdrant</span></div>
+      </article>
+      <article class="project">
+        <span class="project-number">02</span>
+        <div><h3>PatchContext</h3><p>RAG-powered documentation intelligence API using FastAPI, Groq Llama 3.1 and FAISS.</p>
+          <a class="project-link" href="https://patchcontext.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="View Live Project — PatchContext (opens in a new tab)">View Live Project ↗</a>
+        </div>
+        <div class="stack" aria-label="Technologies"><span>FastAPI</span><span>Groq Llama 3.1</span><span>FAISS</span></div>
+      </article>
+    </section>
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact">
+        <div class="section-heading"><span class="index">02 /</span><h2 id="contact-heading">Contact</h2></div>
+        <div class="contact-links">
+          <a class="text-link" href="https://github.com/nidhi2355">GitHub</a>
+          <a class="text-link" href="https://www.linkedin.com/in/nidhigoyal23/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button class="copy" id="copy-email" type="button">Copy Email</button>
+        </div>
+      </div>
+      <p class="feedback" id="copy-status" role="status" aria-live="polite"></p>
+      <noscript><p><a href="mailto:g.nidhi2355@gmail.com">Email Nidhi</a></p></noscript>
+    </section>
+    <footer class="micro"><span>Nidhi Goyal</span><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <script>
+    const themeButton = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    function updateThemeLabel() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+      themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    updateThemeLabel();
+    themeButton.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('ng-theme', next); } catch (_) {}
+      updateThemeLabel();
+    });
+    const email = 'g.nidhi2355@gmail.com';
+    const status = document.getElementById('copy-status');
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+        document.getElementById('copy-email').focus();
+      }
+      status.textContent = copied ? 'Email copied.' : 'Copy unavailable. Email: ' + email;
+    });
+  </script>
+</body>
+</html>
